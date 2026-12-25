@@ -1,0 +1,212 @@
+<div class="explorable">
+  <header>
+    <h1></h1>
+    <p></p>
+  </header>
+
+  <main>
+    <section class="experiment">
+      <div class="pizza-stage">
+        <div class="pizza-container">
+          <div class="pizza pizza-small"></div>
+          <div class="pizza pizza-small"></div>
+          <span>size compare</span>
+        </div>
+
+        <div class="pizza-container">
+          <div class="pizza pizza-large"></div>
+          <span>one 16 inch pizza</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label for="diameter"></label>
+        <input
+          type="range"
+          id="diameter"
+          min="6"
+          max="16"
+          value="10"
+          step="1"
+        />
+        <output id="diameter-value">10 inches</output>
+      </div>
+
+      <div class="results">
+        <div>
+          <span>diameter of both</span>
+          <strong id="small-area">157.08</strong>
+        </div>
+        <div>
+          <span>diameter of one 16 inch pizza</span>
+          <strong id="large-area">201.06</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="writing">
+      <h2>result</h2>
+      <p>sooo as the result says it the debate is settled</p>
+
+    </section>
+  </main>
+</div>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #172554;
+    color: #fef3c7;
+    font-family: Arial, sans-serif;
+  }
+
+  .explorable {
+    max-width: 850px;
+    margin: auto;
+    padding: 28px 18px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  header h1 {
+    min-height: 35px;
+  }
+
+  .experiment {
+    background: #1e3a8a;
+    border: 1px solid #64748b;
+    border-radius: 18px;
+    padding: 22px;
+  }
+
+  .pizza-stage {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    min-height: 240px;
+  }
+
+  .pizza-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pizza {
+    border-radius: 50%;
+    background-color: #fbbf24;
+    border: 7px solid #b45309;
+    position: relative;
+    transition: width .25s, height .25s;
+    box-shadow: inset 0 0 0 3px #f59e0b;
+  }
+
+  .pizza::before {
+    content: "•  •  •";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #92400e;
+    font-size: 28px;
+  }
+
+  .pizza-small {
+    width: 125px;
+    height: 125px;
+  }
+
+  .pizza-large {
+    width: 200px;
+    height: 200px;
+  }
+
+  .controls {
+    margin-top: 28px;
+    text-align: center;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #fbbf24;
+    margin: 18px 0;
+  }
+
+  output {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .results div {
+    background: #172554;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .results strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 8px;
+  }
+
+  .writing {
+    padding: 25px 5px;
+    line-height: 1.8;
+  }
+
+  .writing h2 {
+    min-height: 28px;
+    margin-top: 30px;
+  }
+
+  .writing p {
+    min-height: 65px;
+  }
+</style>
+
+<script>
+  const slider = document.getElementById("diameter");
+  const smallArea = document.getElementById("small-area");
+  const largeArea = document.getElementById("large-area");
+  const value = document.getElementById("diameter-value");
+  const pizzas = document.querySelectorAll(".pizza-small");
+
+  function update() {
+    const diameter = Number(slider.value);
+    const area = Math.PI * Math.pow(diameter / 2, 2);
+
+    value.textContent = diameter + " inches";
+
+    smallArea.textContent = (area * 2).toFixed(2);
+    largeArea.textContent = (Math.PI * 64).toFixed(2);
+
+    const size = diameter * 12.5;
+
+    pizzas.forEach(pizza => {
+      pizza.style.width = size + "px";
+      pizza.style.height = size + "px";
+    });
+  }
+
+  slider.addEventListener("input", update);
+  update();
+</script>
